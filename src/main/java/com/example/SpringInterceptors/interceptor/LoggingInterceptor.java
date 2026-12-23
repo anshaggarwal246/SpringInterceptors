@@ -8,35 +8,43 @@ import org.springframework.web.method.HandlerMethod;
 import org.springframework.web.servlet.HandlerInterceptor;
 import org.springframework.web.servlet.ModelAndView;
 
+//if we are having multiple handler then the
+//firstly all the prehandler will be called
+//then all the posthandler and afterCompletion will be called in reverse
+//order to maintain the onion peel model
+
 @Component
 public class LoggingInterceptor implements HandlerInterceptor {
+    //for restful apis we mainly use -> preHandler and afterCompletion
+
     @Override
     public boolean preHandle(HttpServletRequest request,
                              HttpServletResponse response,
                              Object handler) throws Exception {
 
-        if (handler instanceof HandlerMethod handlerMethod) {
-            String contollerName = handlerMethod.getBeanType().getName();
-            String methodName = handlerMethod.getMethod().getName();
-
-            System.out.println("controller name: " + contollerName);
-            System.out.println("method name: " + methodName);
-
-            System.out.println("prehandler called");
-        }
-
-        return true;
     }
 
-    @Override
-    public void postHandle(HttpServletRequest request, HttpServletResponse response, Object handler, @Nullable ModelAndView modelAndView) throws Exception {
-        System.out.println("posthandler called");
-        HandlerInterceptor.super.postHandle(request, response, handler, modelAndView);
-    }
+    //it is also called after completion of controller but
+    //before rendering the view
+//    @Override
+//    public void postHandle(HttpServletRequest request,
+//                           HttpServletResponse response,
+//                           Object handler,
+//                           //when we are returning html pages in that scenarios it is helpful
+//                           //printing name and all that
+//                           //for now it is null
+//                           @Nullable ModelAndView modelAndView) throws Exception {
+//
+//    }
 
+    //it is called after returning from the controller
+    //ex we have an view when it is completely rendered then it is called
     @Override
-    public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler, @Nullable Exception ex) throws Exception {
-        System.out.println("aftercompletion called");
-        HandlerInterceptor.super.afterCompletion(request, response, handler, ex);
+    public void afterCompletion(HttpServletRequest request,
+                                HttpServletResponse response,
+                                Object handler,
+                                 @Nullable Exception ex) throws Exception {
+
+
     }
 }
