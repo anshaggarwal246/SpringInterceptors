@@ -16,6 +16,8 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Override
     public void addInterceptors(InterceptorRegistry interceptorRegistry){
-        interceptorRegistry.addInterceptor(loggingInterceptor);
+        interceptorRegistry.addInterceptor(loggingInterceptor)
+                                .addPathPatterns("/api/**")
+                                 .excludePathPatterns("/admin/*");
     }
 }
