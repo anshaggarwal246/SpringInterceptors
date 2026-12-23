@@ -11,6 +11,7 @@ public class StudentController {
 
     @PostMapping
     public ResponseEntity<String> createStudent(){
+        System.out.println("contoller layer");
         return ResponseEntity.ok("created");
     }
 }
