@@ -1,6 +1,7 @@
 package com.example.SpringInterceptors.config;
 
 import com.example.SpringInterceptors.interceptor.AuthenticationInterceptor;
+import com.example.SpringInterceptors.interceptor.AuthorizationInterceptor;
 import com.example.SpringInterceptors.interceptor.LoggingInterceptor;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
@@ -13,10 +14,14 @@ public class WebConfig implements WebMvcConfigurer {
 
     public AuthenticationInterceptor authenticationInterceptor;
 
+    public AuthorizationInterceptor authorizationInterceptor;
+
     public WebConfig(LoggingInterceptor loggingInterceptor,
-                     AuthenticationInterceptor authenticationInterceptor){
+                     AuthenticationInterceptor authenticationInterceptor,
+                     AuthorizationInterceptor authorizationInterceptor){
         this.loggingInterceptor = loggingInterceptor;
         this.authenticationInterceptor = authenticationInterceptor;
+        this.authorizationInterceptor = authorizationInterceptor;
     }
 
     @Override
@@ -25,8 +30,10 @@ public class WebConfig implements WebMvcConfigurer {
                                 .addPathPatterns("/api/**")
                                  .excludePathPatterns("/auth/login", "api/public/**").order(1);
 
-        interceptorRegistry.addInterceptor(loggingInterceptor).order(2);
+        interceptorRegistry.addInterceptor(loggingInterceptor)
+                            .order(3);
 
-
+        interceptorRegistry.addInterceptor(authorizationInterceptor)
+                        .order(3);
     }
 }
