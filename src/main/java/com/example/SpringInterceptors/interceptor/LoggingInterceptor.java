@@ -18,10 +18,21 @@ public class LoggingInterceptor implements HandlerInterceptor {
     //for restful apis we mainly use -> preHandler and afterCompletion
 
     @Override
-    public boolean preHandle(HttpServletRequest request,
-                             HttpServletResponse response,
-                             Object handler) throws Exception {
+    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
+        System.out.println("incoming req -------");
 
+        System.out.println("HTTP Method: " + request.getMethod());
+        System.out.println("Request URI: " + request.getRequestURI());
+        System.out.println("Request Paramters: " + request.getQueryString());
+        System.out.println("Client IP: " + request.getRemoteAddr());
+        System.out.println("Token Header: " + request.getHeader("token"));
+
+        if(handler instanceof HandlerMethod handlerMethod){
+            System.out.println("Controller: " + handlerMethod.getBeanType().getName());
+            System.out.println("Controller method" + handlerMethod.getMethod().getName());
+        }
+
+        return true;
     }
 
     //it is also called after completion of controller but
@@ -40,11 +51,8 @@ public class LoggingInterceptor implements HandlerInterceptor {
     //it is called after returning from the controller
     //ex we have an view when it is completely rendered then it is called
     @Override
-    public void afterCompletion(HttpServletRequest request,
-                                HttpServletResponse response,
-                                Object handler,
-                                 @Nullable Exception ex) throws Exception {
+    public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler, @Nullable Exception ex) throws Exception {
 
-
+        System.out.println("resonse status :" + response.getStatus());
     }
 }
